@@ -1,0 +1,5 @@
+Sample text added
+
+Types of Exceptions:
+1. Checked Exceptions  -> Checked at compile time (e.g., IOException, SQLException)
+2. Unchecked Exceptions -> Runtime exceptions (e.g., ArithmeticException, NullPointerException)
