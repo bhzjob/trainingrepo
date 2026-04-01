@@ -1,13 +1,10 @@
 package weektwo;
 
-import java.util.Comparator;
-import java.util.List;
-import java.util.Map;
-import java.util.Optional;
+import java.util.*;
 import java.util.stream.Collectors;
 
 public class StreamAPITest {
-    static void main() {
+    public static void main() {
 
         System.out.println(activeEmployeeNamesSorted());
         System.out.println(totalEngineeringSalary());
@@ -20,6 +17,12 @@ public class StreamAPITest {
         for (Map.Entry<String,List<Employee>> mp : groupByDepartment().entrySet()){
             System.out.println(mp.getKey() + " "+mp.getValue());
         }
+
+        System.out.println(activeNamesJoined());
+        System.out.println(totalSalaryByDept());
+        System.out.println(topTwoPaidLabels());
+        System.out.println(namesByDeptJoined());
+
     }
 
     public static List<Employee> employees = List.of(
@@ -68,7 +71,48 @@ public class StreamAPITest {
                 .sorted(Comparator.comparing(Employee::getSalary).reversed())
                 .map(e -> e.getName())
                 .collect(Collectors.toList());
+    }
+//
+//    //Advanced :
+//    // Using the same employee list:
+//
+    // Q1: Get a comma-separated string of all active employee names, sorted A-Z
+    public static String activeNamesJoined() {
+        return employees.stream()
+                .filter(Employee::isActive)
+                .map(Employee::getName)
+                .sorted()
+                .collect(Collectors.joining(","));
+    }
 
+    // Q2: Get Map of department → total salary for that department
+    public static Map<String, Double> totalSalaryByDept() {
+        return employees.stream()
+                .collect(Collectors.groupingBy(Employee::getDepartment, Collectors.summingDouble(Employee::getSalary)));
+    }
+
+    // Q3: Get top 2 highest paid employees' display labels
+//     format: "Name (Dept) - ₹salary"
+    public static List<String> topTwoPaidLabels() {
+        return employees.stream()
+                .sorted(Comparator.comparing(Employee::getSalary).reversed())
+                .limit(2)
+                .map(e -> e.getName() + " (" + e.getDepartment() + ") - " + e.getSalary())
+                .collect(Collectors.toList());
+    }
+
+
+    // Q5: Get Map of department → comma-separated names in that dept
+//     e.g. {"Engineering" → "Arjun, Karthik, Ravi", "HR" → "Sneha", ...}
+    public static Map<String, String> namesByDeptJoined() {
+        return employees.stream()
+                .collect(Collectors.groupingBy(
+                        Employee::getDepartment,
+                        Collectors.mapping(
+                                Employee::getName,
+                                Collectors.joining(", ")
+                        )
+                ));
     }
 }
 

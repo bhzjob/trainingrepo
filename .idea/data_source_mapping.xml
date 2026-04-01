@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="DataSourcePerFileMappings">
+    <file url="file://$PROJECT_DIR$/SQLQueries/learnqueries.sql" value="c649fc3d-2f04-4a58-a895-6c5f6cf53faf" />
+    <file url="file://$PROJECT_DIR$/SQLQueries/setuptables.sql" value="c649fc3d-2f04-4a58-a895-6c5f6cf53faf" />
+  </component>
+</project>
