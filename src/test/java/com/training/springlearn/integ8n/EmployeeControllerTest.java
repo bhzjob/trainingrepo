@@ -1,8 +1,6 @@
 package com.training.springlearn.integ8n;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
 import com.training.springlearn.SpringlearnApplication;
-import com.training.springlearn.controller.EmployeeController;
 import com.training.springlearn.dto.EmployeeDTO;
 import com.training.springlearn.entity.Employee;
 import com.training.springlearn.service.EmployeeServiceImpl;

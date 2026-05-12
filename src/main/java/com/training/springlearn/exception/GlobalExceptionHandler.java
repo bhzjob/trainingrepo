@@ -59,10 +59,13 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(Exception.class)
     @ResponseStatus(HttpStatus.INTERNAL_SERVER_ERROR)
     public ErrorResponse handleAll(Exception ex) {
+        ex.printStackTrace();
+        System.out.println("ERROR: " + ex.getMessage());
+        ex.printStackTrace(System.err);
         return ErrorResponse.builder()
                 .status(500)
                 .error("Internal Server Error")
-                .message("Something went wrong. Please try again.")
+                .message(ex.getMessage() != null ? ex.getMessage() : "Something went wrong. Please try again.")
                 .timestamp(LocalDateTime.now())
                 .build();
     }

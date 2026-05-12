@@ -11,6 +11,8 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+
 @Slf4j
 @Service
 public class EmployeeServiceImpl implements EmployeeService{
@@ -62,6 +64,11 @@ public class EmployeeServiceImpl implements EmployeeService{
     }
 
     @Override
+    public List<EmployeeDTO> getEmployees() {
+        return employeeRepository.findTop6By().stream().map(this::toDto).toList();
+    }
+
+    @Override
     public Page<EmployeeDTO> getAllEmployees(Pageable pageable) {
         return employeeRepository.findAll(pageable).map(this::toDto);
     }
@@ -76,6 +83,7 @@ public class EmployeeServiceImpl implements EmployeeService{
         toUpdate.setEmail(dto.getEmail());
         toUpdate.setDepartment(dto.getDepartment());
         toUpdate.setSalary(dto.getSalary());
+        employeeRepository.save(toUpdate);
 
         return toDto(toUpdate);
     }
@@ -92,6 +100,7 @@ public class EmployeeServiceImpl implements EmployeeService{
 
     @Override
     public Page<EmployeeDTO> searchEmployees(String keyword, Pageable pageable) {
+        System.out.println("Searching Hit!! "+ keyword+"\n"+pageable);
 
         return employeeRepository
                 .findByNameContainingIgnoreCaseOrDepartmentContainingIgnoreCase(
